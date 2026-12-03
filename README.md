@@ -22,5 +22,5 @@ A small restaurant website where guests scan a QR code on their table, browse th
 ## Notes
 
 - The owner password is stored in the database. On a brand new database the first password is `1234`, and it should be changed from the owner page.
-- `site/assets/qrcode.min.js` is the vendored [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) library used to draw the table QR codes in the browser.
-- `site/assets/hero.jpg` is the hero photo on the customer page.
+- `site/qr.html` loads the [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) library from jsDelivr to draw the table QR codes in the browser.
+- `site/assets/hero.jpg` is the hero photo on the customer page. The file here is a small preview copy; the live site uses the full size photo.

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table QR codes</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="admin-body qr-page">
+
+<div class="wrap">
+  <div class="page-head">
+    <span class="step-badge">Ready to print</span>
+    <h1>Table QR codes</h1>
+    <p>Each code opens the menu with its own table number already filled in. Print one for each table.</p>
+  </div>
+
+  <div class="qr-toolbar no-print">
+    <button class="btn btn-primary" id="printBtn" type="button">Print all four</button>
+    <a class="btn btn-soft" href="admin.html" style="text-decoration:none">Back to manager</a>
+    <span style="font-size:12.5px;color:var(--muted);width:100%">These codes point to the address this page is opened from. Open it from your real website link before printing.</span>
+  </div>
+
+  <div class="qr-grid" id="qrGrid"></div>
+
+  <footer class="site-foot" style="margin-top:26px">
+    <strong>Tip</strong>
+    Place the card in a small stand on each table. Customers scan, choose dishes, and the order lands in your WhatsApp.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/qrcode.min.js"></script>
+<script src="assets/qr.js"></script>
+</body>
+</html>

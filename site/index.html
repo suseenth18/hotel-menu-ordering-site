@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu · The Grand Table</title>
+<meta name="theme-color" content="#1f4d3a">
+<meta name="description" content="Browse the menu and send your order straight to the kitchen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" id="brandMark">GT</div>
+    <div>
+      <strong id="hotelName">The Grand Table</strong>
+      <small id="hotelTag">Freshly made, served with love</small>
+    </div>
+  </div>
+  <button class="table-pill" id="tablePill" type="button"><span>Table</span> <b id="tablePillNum">—</b></button>
+</header>
+
+<section class="hero">
+  <img src="assets/hero.jpg" alt="A table laid with freshly cooked dishes">
+  <div class="hero-copy">
+    <p class="eyebrow">Welcome to our table</p>
+    <h1>Good food,<br>served with heart.</h1>
+    <p class="lede">Tap the dishes you would like, check your order, and send it to our kitchen in one go.</p>
+    <a class="btn btn-ghost" href="#menu">See the menu</a>
+  </div>
+</section>
+
+<nav class="cats" id="cats" aria-label="Menu categories"></nav>
+
+<main class="menu" id="menu"></main>
+
+<footer class="site-foot">
+  <strong id="footName">The Grand Table</strong>
+  <div id="footAddress">Main Road, Near Bus Stand</div>
+  <div class="foot-row">
+    <span id="footHours">8:00 AM - 11:00 PM</span>
+    <a id="footPhone" href="tel:+919876543210">Call us</a>
+  </div>
+</footer>
+
+<button class="cartbar" id="cartbar" type="button" aria-label="View your order">
+  <span class="cartbar-count" id="cartCount">0</span>
+  <span class="label">View your order</span>
+  <span class="amount" id="cartTotal">₹0</span>
+  <span class="chev">›</span>
+</button>
+
+<div class="backdrop" id="backdrop" hidden></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Your order">
+  <div class="sheet-head">
+    <div>
+      <h2 id="sheetTitle">Your order</h2>
+      <p id="sheetTable">Table —</p>
+    </div>
+    <button class="icon-btn" id="sheetClose" type="button" aria-label="Close">✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-foot" id="sheetFoot"></div>
+</section>
+
+<div class="modal" id="tableModal" hidden>
+  <div class="modal-card">
+    <div class="brand-mark" style="margin:0 auto 14px">GT</div>
+    <h2>Which table are you at?</h2>
+    <p>Choose your table so we can bring your order to the right place.</p>
+    <div class="table-grid">
+      <button class="table-btn" data-table="1" type="button">Table 1<small>Window side</small></button>
+      <button class="table-btn" data-table="2" type="button">Table 2<small>Centre</small></button>
+      <button class="table-btn" data-table="3" type="button">Table 3<small>Garden view</small></button>
+      <button class="table-btn" data-table="4" type="button">Table 4<small>Corner</small></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

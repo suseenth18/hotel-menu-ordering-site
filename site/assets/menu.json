@@ -1,0 +1,13 @@
+{
+  "hotel": {
+    "name": "",
+    "tagline": "",
+    "phone": "",
+    "whatsapp": "",
+    "currency": "\u20b9",
+    "address": "",
+    "hours": "",
+    "adminPin": "1234"
+  },
+  "categories": []
+}

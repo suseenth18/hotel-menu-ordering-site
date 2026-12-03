@@ -424,7 +424,7 @@
     }
   }).then(function () {
     var remembered = sessionStorage.getItem("hotel_admin_ok") === "1"
-      ? sessionStorage.getItem("PIN_KEY") : null;
+      ? sessionStorage.getItem(PIN_KEY) : null;
     if (remembered) {
       PIN = remembered;
       openApp();

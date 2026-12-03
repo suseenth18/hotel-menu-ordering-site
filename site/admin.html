@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage your menu</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="admin-body">
+
+<div class="wrap" id="gate">
+  <div class="gate">
+    <div class="brand-mark" style="margin:0 auto 16px;width:46px;height:46px;border-radius:14px">GT</div>
+    <h1 style="font-size:26px">Manager access</h1>
+    <p style="color:var(--muted);font-size:14px;margin:6px 0 18px">      Enter your password to change products, prices and tables.</p>
+    <div class="field" style="text-align:left">
+      <label for="pin">Menu code</label>
+      <input id="pin" class="input" type="password" maxlength="24" placeholder="Your password" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary btn-block" id="gateBtn" type="button" style="margin-top:14px">Open manager</button>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px">First time? Use <b>1234</b>, then change it to your own password inside.</p>
+    <p style="margin-top:18px"><a href="index.html">← Back to the menu</a></p>
+  </div>
+</div>
+
+<div class="wrap" id="adminApp" hidden>
+  <div class="page-head">
+    <span class="step-badge">Your hotel</span>
+    <h1>Menu manager</h1>
+    <p>Only your own products appear here. Add a dish, set its price, and it shows on the menu.</p>
+  </div>
+
+  <section class="card">
+    <h2>1. Hotel details</h2>
+    <p class="sub">Orders are delivered to the WhatsApp number you put here. Use the country code, digits only, no plus sign.</p>
+    <div class="row">
+      <div class="field" style="flex:1 1 100%"><label for="fName">Hotel / restaurant name</label><input id="fName" class="input"></div>
+      <div class="field" style="flex:1 1 100%"><label for="fTag">Tagline</label><input id="fTag" class="input"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="fWa">WhatsApp for orders (digits only)</label><input id="fWa" class="input" inputmode="tel" placeholder="919876543210"></div>
+      <div class="field"><label for="fPhone">Phone for call button</label><input id="fPhone" class="input" placeholder="+91 98765 43210"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="fCurrency">Currency symbol only</label><input id="fCurrency" class="input" maxlength="4" placeholder="₹"><small style="display:block;color:var(--muted);margin-top:4px">One symbol, like ₹, $ or Rs. No numbers here.</small></div>
+      <div class="field" style="flex:2 1 280px"><label for="fAddress">Address</label><textarea id="fAddress" class="input" rows="2" style="resize:vertical"></textarea></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="fHours">Opening hours</label><input id="fHours" class="input" placeholder="8:00 AM - 11:00 PM"></div>
+      <div class="field"><label for="fPin">Owner password</label><input id="fPin" class="input" maxlength="24"></div>
+    </div>
+    <div class="notice">Example for India: <b>91</b> followed by your 10-digit number, like 919876543210. Orders will arrive in that WhatsApp.</div>
+  </section>
+
+  <section class="card">
+    <h2>2. Tables</h2>
+    <p class="sub">Mark a table as reserved when guests book it. You can add who it is reserved for and their mobile number.</p>
+    <div id="tables"></div>
+  </section>
+
+  <section class="card" id="formCard">
+    <h2 id="formTitle">3. Add a product</h2>
+    <p class="sub">Name the dish, set the price, and choose where it appears in the menu.</p>
+    <div class="row">
+      <div class="field" style="flex:1 1 100%"><label for="pName">Product name</label><input id="pName" class="input" placeholder="e.g. Butter Chicken"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="pPrice">Price (only the number)</label><input id="pPrice" class="input" inputmode="decimal" autocomplete="off" placeholder="e.g. 250"></div>
+      <div class="field" style="flex:2 1 220px"><label for="pCat">Category</label><select id="pCat"></select></div>
+    </div>
+    <div class="row">
+      <div class="field" style="flex:1 1 100%"><label for="pNewCat">Or make a new category (optional)</label><input id="pNewCat" class="input" placeholder="e.g. Soups, Tandoor, Chinese"></div>
+    </div>
+    <div class="field"><label for="pDesc">Short description (optional)</label><input id="pDesc" class="input" placeholder="What makes it good?"></div>
+    <label class="check" style="margin:14px 0 4px"><input type="checkbox" id="pVeg" checked> Vegetarian dish</label>
+    <div class="row" style="margin-top:14px">
+      <button class="btn btn-primary" id="saveProduct" type="button" style="flex:0 0 auto">Add product</button>
+      <button class="btn btn-soft" id="cancelEdit" type="button" style="flex:0 0 auto" hidden>Cancel editing</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Your menu</h2>
+    <p class="sub" id="countLine">—</p>
+    <div id="productList"></div>
+  </section>
+
+  <div class="toolbar">
+    <button class="btn btn-primary btn-block" id="saveAll" type="button">Save changes</button>
+    <div class="row" style="margin-top:10px">
+      <button class="btn btn-soft" id="exportBtn" type="button">Backup file</button>
+      <a class="btn btn-soft" href="qr.html" style="text-decoration:none">Table QR codes</a>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:22px">
+    <h2>Good to know</h2>
+    <p class="sub" style="margin-bottom:8px" id="modeNote">Loading…</p>
+    <p class="sub" style="margin-bottom:8px">
+      A product shows on the customer menu the moment you add it. Press <b>Hide</b> when
+      something is finished for the day, and <b>Show</b> when it is back.
+    </p>
+    <p class="sub" style="margin-bottom:0">
+      Change your menu code above whenever you like — only someone with that code can edit the menu.
+    </p>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/admin.js"></script>
+</body>
+</html>
